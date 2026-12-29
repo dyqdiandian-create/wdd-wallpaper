@@ -155,11 +155,15 @@ footer{text-align:center;color:var(--mut);padding:34px 20px 110px;letter-spacing
 <figure class="card"><img loading="lazy" src="pixel-new/04-pixel-bridge-train.webp" alt="像素大桥火车"><figcaption><div><b>像素大桥火车</b><small>像素江南 · 竖版</small></div><a class="dl" href="pixel-new/04-pixel-bridge-train.webp" download aria-label="下载像素大桥火车">↓</a></figcaption></figure><figure class="card"><img loading="lazy" src="redo-v2/redo-pixel-alley.webp" alt="像素雨巷灯笼"><figcaption><div><b>像素雨巷灯笼</b><small>像素江南 · 竖版</small></div><a class="dl" href="redo-v2/redo-pixel-alley.webp" download aria-label="下载像素雨巷灯笼">↓</a></figcaption></figure><div class="album-foot"><a href="#shelf">↑ 回到展示册</a><a href="#consult">喜欢这册？咨询整套 →</a></div></section><section class="custom" id="consult"><h2>不止一张，<br>是一整套心情</h2>
 <p>喜欢哪张，留言咨询整套或定制。你的城市、宠物、人物与故事，都可以做成只属于你的壁纸。署名 wdd。</p>
 <div class="tiles"><div><b>整套壁纸</b><span>锁屏、桌面、聊天背景一次配齐</span></div><div><b>专属定制</b><span>城市 / 宠物 / 人物 / 故事专属画面</span></div><div><b>小游戏与设计</b><span>HTML5 小游戏样品先看，喜欢再聊</span></div></div>
-<form onsubmit="event.preventDefault();document.getElementById('msg').textContent='已收到你的想法：'+document.getElementById('need').value">
-<label>想咨询什么<input id="product" placeholder="如：水墨江南整套 / 定制宠物壁纸"></label>
-<label>你的想法<textarea id="need" rows="3" placeholder="想要的画面、画风、用途"></textarea></label>
-<label>联系方式<input placeholder="邮箱或私信说明"></label>
-<button class="submit">留言咨询</button><p id="msg"></p></form></section>
+<form id="consultForm">
+<label>想咨询什么<input id="product" name="product" placeholder="如：水墨江南整套 / 定制宠物壁纸"></label>
+<label>你的想法<textarea id="need" name="need" rows="3" placeholder="想要的画面、画风、用途"></textarea></label>
+<label>联系方式<input id="contact" name="contact" placeholder="邮箱或私信说明"></label>
+<button class="submit" type="submit">用邮件咨询</button>
+<p id="msg">点击后会打开你的邮件应用，并预填收件人 yuanquandai@outlook.com 与咨询内容；只有你在邮件应用里点击「发送」，咨询才算送达。本页面本身不会保存或提交你的留言，也不会上传宠物照片。</p></form>
+<script>
+document.getElementById('consultForm').addEventListener('submit',function(e){e.preventDefault();var product=document.getElementById('product').value.trim();var need=document.getElementById('need').value.trim();var contact=document.getElementById('contact').value.trim();var subject='壁纸咨询：'+(product||'整套/定制');var body='想咨询什么：'+product+'\n\n你的想法：'+need+'\n\n联系方式：'+contact+'\n\n（来自点点壁纸独立站）';window.location.href='mailto:yuanquandai@outlook.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);document.getElementById('msg').textContent='已打开邮件应用并预填内容。请在邮件应用里点击「发送」，发送成功后咨询才算送达；未发送则我们收不到。';});
+</script></section>
 <footer>点点壁纸 · 江南长江 · wdd</footer>
 <nav class="dock"><a href="#shelf">翻展示册</a><a href="#consult">定制咨询</a></nav>
 <div id="light"><img loading="lazy" id="lightImg" alt=""><a id="lightDl" href="#" download>↓ 免费下载原图</a></div>
